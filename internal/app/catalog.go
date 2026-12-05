@@ -13,7 +13,7 @@ type CatalogGrinder struct {
 }
 
 var catalogMethods = []string{
-	"V60", "Kalita Wave", "Chemex", "Origami", "Orea", "April Brewer", "Fellow Aiden",
+	"V60", "Kalita Wave", "Chemex", "Origami", "Orea", "April Brewer", "Fellow Aiden", "Fellow Stagg X",
 	"AeroPress", "Clever Dripper", "Hario Switch", "French Press", "Espresso",
 	"Moka Pot", "Batch Brew", "Cold Brew", "Siphon", "Cupping",
 }
@@ -40,6 +40,7 @@ var catalogGrinders = []CatalogGrinder{
 	{"Fellow Ode Gen 1", "electric", "Ode Gen 1 stock burrs", 64, "flat"},
 	{"Fellow Ode Gen 2", "electric", "Fellow Gen 2 Brew Burrs", 64, "flat"},
 	{"Fellow Opus", "electric", "Stock 40mm conical", 40, "conical"},
+	{"Fellow Opus 2", "electric", "Stock conical", 0, "conical"},
 	{"Hario Skerton", "hand", "Stock ceramic conical", 0, "conical"},
 	{"Kafatek Monolith Flat", "electric", "Stock 75mm flat", 75, "flat"},
 	{"Kingrinder K6", "hand", "Stock 48mm conical", 48, "conical"},

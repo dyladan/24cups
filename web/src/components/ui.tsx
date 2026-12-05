@@ -225,7 +225,8 @@ export function RatioInput({
   onChange: (v: { doseG: number | null; ratio: number | null }) => void
 }) {
   const espresso = method.toLowerCase().includes('espresso')
-  const [mode, setMode] = useState<RatioMode>(espresso ? 'inout' : 'ratio')
+  // g in / out can't show a ratio without a dose, so start on 1:X then.
+  const [mode, setMode] = useState<RatioMode>(espresso && !(ratio != null && doseG == null) ? 'inout' : 'ratio')
   const [dose, setDose] = useState(doseG != null ? String(doseG) : '')
   const [second, setSecond] = useState(() => secondFor(mode, doseG, ratio))
 
