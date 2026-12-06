@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { RouterProvider } from '@tanstack/react-router'
 import { ApiError } from './api'
 import { createAppRouter } from './router'
+import { reloadOnNewVersion } from './lib/version'
 import './styles.css'
 
 const queryClient = new QueryClient({
@@ -16,6 +17,7 @@ const queryClient = new QueryClient({
 })
 
 const router = createAppRouter(queryClient)
+reloadOnNewVersion(router)
 
 declare module '@tanstack/react-router' {
   interface Register {

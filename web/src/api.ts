@@ -1,5 +1,6 @@
 import { queryOptions, useMutation, useQueryClient } from '@tanstack/react-query'
 import type { CoffeeView } from './lib/anon'
+import { noteServerVersion } from './lib/version'
 
 // ---------- types ----------
 
@@ -243,6 +244,7 @@ export async function api<T>(path: string, init: RequestInit & { json?: unknown 
     body: json !== undefined ? JSON.stringify(json) : rest.body,
     credentials: 'same-origin',
   })
+  noteServerVersion(res.headers.get('X-App-Version'))
   if (res.status === 204) return undefined as T
   const data = await res.json().catch(() => ({}))
   if (!res.ok) throw new ApiError(res.status, data.error ?? res.statusText)

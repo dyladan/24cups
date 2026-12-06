@@ -38,6 +38,7 @@ type Server struct {
 	wa            *webauthn.WebAuthn // nil when passkeys are off
 	ceremonies    *ceremonies
 	csp           string
+	version       string // frontend build, see buildVersion
 }
 
 // Options configures a Server.
@@ -80,7 +81,7 @@ func NewServer(db, rdb *sql.DB, opts Options) (*Server, error) {
 		mux: http.NewServeMux(), events: newBroker(opts.Limits),
 		guards: newGuards(opts.Limits), ipHeader: http.CanonicalHeaderKey(opts.ClientIPHeader),
 		calendarYear: opts.CalendarYear, devDay: opts.DevDay, now: opts.Now, turnstile: &opts.Turnstile,
-		wa: wa, ceremonies: newCeremonies(), csp: buildCSP(opts.Web),
+		wa: wa, ceremonies: newCeremonies(), csp: buildCSP(opts.Web), version: buildVersion(opts.Web),
 	}
 	if s.now == nil {
 		s.now = time.Now
@@ -126,6 +127,9 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("X-Frame-Options", "DENY")
 	w.Header().Set("Content-Security-Policy", s.csp)
 	if strings.HasPrefix(r.URL.Path, "/api/") {
+		if s.version != "" {
+			w.Header().Set("X-App-Version", s.version)
+		}
 		if ok, wait := s.guards.ip.allow(s.clientIP(r)); !ok {
 			s.h(func(w http.ResponseWriter, r *http.Request) error {
 				return tooMany(w, r, "ip", "Too many requests from your network.", wait)
