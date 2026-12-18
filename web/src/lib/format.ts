@@ -8,17 +8,25 @@ export function formatTime(s: number | null | undefined): string {
   return `${m}:${String(sec).padStart(2, '0')}`
 }
 
-/** Accepts "3:15", "3m15s", "195" (seconds) or "3.5" (minutes if it has a decimal point and < 30). */
+/**
+ * Parses a brew time typed in a hurry. Bare digits go by length:
+ * "3" is 3 minutes, "45" is 45 seconds, "535" is 5:35 and "1205" is 12:05.
+ * A single digit with a decimal is minutes ("2.5" is 2:30). "3:15" and
+ * "3m15s" also work. Returns NaN for anything it can't read.
+ */
 export function parseTime(input: string): number | null {
   const v = input.trim().toLowerCase()
   if (!v) return null
   let m = v.match(/^(\d+):(\d{1,2})$/)
-  if (m) return Number(m[1]) * 60 + Number(m[2])
+  if (m) return Number(m[2]) < 60 ? Number(m[1]) * 60 + Number(m[2]) : NaN
   m = v.match(/^(?:(\d+)\s*m)?\s*(?:(\d+)\s*s)?$/)
   if (m && (m[1] || m[2])) return Number(m[1] ?? 0) * 60 + Number(m[2] ?? 0)
-  const n = Number(v)
-  if (!Number.isFinite(n) || n < 0) return NaN
-  return Math.round(n)
+  if (/^\d?\.\d*$/.test(v) && v !== '.') return Math.round(Number(v) * 60)
+  if (/^\d$/.test(v)) return Number(v) * 60
+  if (/^\d{2}$/.test(v)) return Number(v)
+  m = v.match(/^(\d{1,2})(\d{2})$/)
+  if (m) return Number(m[2]) < 60 ? Number(m[1]) * 60 + Number(m[2]) : NaN
+  return NaN
 }
 
 export const cToF = (c: number) => (c * 9) / 5 + 32
